@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IBS 365 - Το Χαρούμενο Έντερο!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      /* Warm Sunset & Terracotta Theme */
+      --rainbow-red: #ff7675;       
+      --rainbow-orange: #f19066;    
+      --rainbow-yellow: #fbc531;    
+      --rainbow-green: #2bcbba;     
+      --rainbow-purple: #a29bfe;    
+      
+      --bg-terracotta-warm: linear-gradient(135deg, #f7a072 0%, #eb7b59 50%, #d45d79 100%);
+      --card-rainbow-gradient: linear-gradient(135deg, #ffebd9 0%, #ffe3ec 25%, #fff9db 50%, #e3faf4 75%, #ebe7ff 100%);
+      
+      --text-dark: #2d3436;         
+      --border-dark: #2d3436;       
+      --bubble-tip-bg: #fff1c5;     
+      --bubble-advice-bg: #dff9fb;  
+      --bubble-quote-bg: #ffdfd3;   
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive, sans-serif;
+      background: var(--bg-terracotta-warm);
+      background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.22) 15%, transparent 16%),
+        radial-gradient(rgba(255, 255, 255, 0.22) 15%, transparent 16%),
+        linear-gradient(135deg, #f7a072 0%, #eb7b59 50%, #d45d79 100%);
+      background-size: 32px 32px, 32px 32px, auto;
+      background-position: 0 0, 16px 16px, 0 0;
+      background-attachment: fixed;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      font-size: 3.2rem;
+      user-select: none;
+      animation: floatAround 12s linear infinite;
+      opacity: 0.9;
+      filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.25));
+    }
+
+    @keyframes floatAround {
+      0% {
+        transform: translateY(110vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.95;
+      }
+      90% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-15vh) rotate(360deg) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .app-header {
+      background: linear-gradient(45deg, var(--rainbow-red), var(--rainbow-orange), var(--rainbow-yellow));
+      border: 4px solid var(--border-dark);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 6px 6px 0px var(--border-dark);
+      transform: rotate(-1.5deg);
+      position: relative;
+    }
+
+    .app-header::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 20%;
+      right: 20%;
+      height: 12px;
+      background: var(--border-dark);
+      border-radius: 6px;
+    }
+
+    .app-header h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      color: white;
+      text-shadow: 3px 3px 0px var(--border-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-header p {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #fff9e6;
+      text-shadow: 1.5px 1.5px 0px rgba(0,0,0,0.3);
+      margin-top: 6px;
+    }
+
+    .progress-container {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3.5px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 4px 4px 0px var(--border-dark);
+    }
+
+    .progress-label {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--text-dark);
+    }
+
+    .progress-bar-outer {
+      flex-grow: 1;
+      height: 20px;
+      background: #ebdcc3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2.5px solid var(--border-dark);
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rainbow-green), var(--rainbow-purple));
+      border-radius: 8px;
+      transition: width 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card {
+      background: var(--card-rainbow-gradient);
+      border: 4px solid var(--border-dark);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 8px 8px 0px var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .header-illustration {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: linear-gradient(135deg, #fff7e6, #ffe3d1);
+      border: 3px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 10px;
+      margin-bottom: 5px;
+    }
+
+    .illustration-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 2.2rem;
+      font-weight: bold;
+    }
+
+    .illustration-item span {
+      font-size: 0.85rem;
+      font-family: 'Fredoka', sans-serif;
+      margin-top: 4px;
+      color: var(--text-dark);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge-day {
+      background: var(--rainbow-red);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: 3px solid var(--border-dark);
+      box-shadow: 3px 3px 0px var(--border-dark);
+    }
+
+    .badge-category {
+      background: var(--rainbow-purple);
+      color: white;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 3px solid var(--border-dark);
+      box-shadow: 3px 3px 0px var(--border-dark);
+    }
+
+    .card h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.7rem;
+      line-height: 1.3;
+      color: var(--text-dark);
+      margin-top: 5px;
+      text-shadow: 1px 1px 0px white;
+    }
+
+    .bubble {
+      border: 3.5px solid var(--border-dark);
+      border-radius: 22px;
+      padding: 18px;
+      position: relative;
+      box-shadow: 4px 4px 0px var(--border-dark);
+    }
+
+    .bubble-tip {
+      background: var(--bubble-tip-bg);
+    }
+
+    .bubble-tip h3 {
+      color: #b77a00;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bubble-advice {
+      background: var(--bubble-advice-bg);
+    }
+
+    .bubble-advice h3 {
+      color: #00939c;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bubble p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      font-weight: bold;
+      color: var(--text-dark);
+    }
+
+    .funny-quote {
+      background: var(--bubble-quote-bg);
+      border: 3px dashed var(--border-dark);
+      padding: 14px;
+      border-radius: 18px;
+      text-align: center;
+      font-style: italic;
+      font-weight: 700;
+      color: #922b00;
+      font-size: 1.1rem;
+      box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+    }
+
+    .mood-widget {
+      border: 3.5px solid var(--border-dark);
+      background: linear-gradient(to bottom, #fffef0, #fff7d6);
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 4px 4px 0px var(--border-dark);
+    }
+
+    .mood-widget p {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .mood-options {
+      display: flex;
+      justify-content: space-around;
+      gap: 8px;
+    }
+
+    .mood-btn {
+      background: white;
+      border: 3px solid var(--border-dark);
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 2px 2px 0px var(--border-dark);
+      transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .mood-btn:hover {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .mood-btn.selected {
+      border-color: var(--border-dark);
+      background: linear-gradient(135deg, var(--rainbow-yellow), var(--rainbow-orange));
+      box-shadow: 4px 4px 0px var(--border-dark);
+      transform: scale(1.25) rotate(-6deg);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: white;
+      border: 3px solid var(--border-dark);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--border-dark);
+      font-size: 1.4rem;
+      color: #d1ccc0;
+      transition: all 0.15s;
+    }
+
+    .fav-btn.active {
+      color: var(--rainbow-red);
+      background: #ffe3e3;
+      transform: scale(1.15) rotate(15deg);
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 12px;
+      margin-top: 5px;
+    }
+
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border: 3.5px solid var(--border-dark);
+      border-radius: 20px;
+      padding: 12px;
+      cursor: pointer;
+      background: white;
+      box-shadow: 5px 5px 0px var(--border-dark);
+      transition: transform 0.1s, box-shadow 0.1s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px var(--border-dark);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rainbow-orange), var(--rainbow-red));
+      color: white;
+      text-shadow: 1.5px 1.5px 0px var(--border-dark);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--rainbow-yellow), var(--rainbow-orange));
+      color: var(--text-dark);
+    }
+
+    .btn-amazon {
+      background: linear-gradient(135deg, #ff9900, #ffb300);
+      color: #111111 !important;
+      border: 3.5px solid var(--border-dark);
+      box-shadow: 5px 5px 0px var(--border-dark);
+      font-size: 1.15rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: 5px 5px 0px var(--border-dark) !important;
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: #fff;
+      border: 4px solid var(--border-dark);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-shadow: 10px 10px 0px var(--border-dark);
+    }
+
+    .modal-header {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--rainbow-red);
+    }
+
+    .app-footer {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1rem;
+      color: white;
+      margin-top: 8px;
+      text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.4);
+    }
+
+    .app-footer span {
+      color: var(--rainbow-red);
+      animation: heartBeat 1s infinite alternate;
+      display: inline-block;
+    }
+
+    @keyframes heartBeat {
+      to { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-background" id="floatingBg"></div>
+
+  <div class="app-container">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <h1><span>🧠</span> IBS 365 <span>🫖</span></h1>
+      <p>Το χιουμοριστικό ημερολόγιο για ευτυχισμένο έντερο!</p>
+    </header>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-container">
+      <span class="progress-label">🎉 Πρόοδος:</span>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progressBar"></div>
+      </div>
+      <span class="progress-label" id="progressText">0/365</span>
+    </div>
+
+    <!-- MAIN INTERACTIVE COMIC CARD -->
+    <main class="card" id="mainCard">
+      <!-- Favorite Button -->
+      <button class="fav-btn" id="favBtn" onclick="toggleFavorite()"><i class="fa-solid fa-heart"></i></button>
+
+      <!-- Comic Mascot Header Illustration -->
+      <div class="header-illustration">
+        <div class="illustration-item">
+          <span>🐛</span>
+          <span>Έντερο</span>
+        </div>
+        <div class="illustration-item">
+          <span>🧠</span>
+          <span>Εγκέφαλος</span>
+        </div>
+        <div class="illustration-item">
+          <span>🍵</span>
+          <span>Τσάι</span>
+        </div>
+      </div>
+
+      <div class="card-meta">
+        <span class="badge-day" id="dayBadge">Ημέρα 1</span>
+        <span class="badge-category" id="categoryBadge">🧠 Gut-Brain Axis</span>
+      </div>
+
+      <h2 id="dayTitle">Φορτώνει...</h2>
+
+      <!-- Tip Bubble -->
+      <div class="bubble bubble-tip">
+        <h3 id="tipHeader">💡 Η Συμβουλή</h3>
+        <p id="dayTip">...</p>
+      </div>
+
+      <!-- Action/Advice Bubble -->
+      <div class="bubble bubble-advice">
+        <h3 id="adviceHeader">🎯 Δράση</h3>
+        <p id="dayAdvice">...</p>
+      </div>
+
+      <!-- Comic Quote -->
+      <div class="funny-quote" id="dayQuote">
+        "..."
+      </div>
+
+      <!-- Mood Tracker Widget -->
+      <div class="mood-widget">
+        <p>💩 Πώς νιώθει το έντερό σου αυτή τη μέρα;</p>
+        <div class="mood-options">
+          <button class="mood-btn" onclick="setMood(1)" title="Συναγερμός!">🤬</button>
+          <button class="mood-btn" onclick="setMood(2)" title="Ασταθές">🤢</button>
+          <button class="mood-btn" onclick="setMood(3)" title="Ουδέτερο">😐</button>
+          <button class="mood-btn" onclick="setMood(4)" title="Ήσυχο">🙂</button>
+          <button class="mood-btn" onclick="setMood(5)" title="Πρωταθλητής!">😄</button>
+        </div>
+      </div>
+
+      <!-- Navigation buttons -->
+      <nav class="nav-bar">
+        <button id="prevBtn" class="btn"><i class="fa-solid fa-arrow-left"></i> Πίσω</button>
+        <button id="todayBtn" class="btn btn-accent">Σήμερα</button>
+        <button id="nextBtn" class="btn btn-primary">Επόμενο <i class="fa-solid fa-arrow-right"></i></button>
+      </nav>
+
+      <!-- AMAZON PURCHASE LINK -->
+      <a href="#" id="amazonLink" target="_blank" onclick="handleAmazonClick(event)" class="btn btn-amazon">
+        <i class="fa-brands fa-amazon"></i> Απόκτησε το Φυσικό Βιβλίο!
+      </a>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      Φτιαγμένο με <span>❤️</span> και χιούμορ για το IBS365
+    </footer>
+  </div>
+
+  <!-- COMING SOON MODAL (AMAZON) -->
+  <div class="modal-overlay" id="amazonModal">
+    <div class="modal-content" style="text-align: center; max-width: 400px; margin: auto;">
+      <div class="modal-header">
+        <span style="font-family: 'Fredoka', sans-serif;">📚 Έρχεται Σύντομα!</span>
+        <span class="modal-close" onclick="closeAmazonModal()">&times;</span>
+      </div>
+      <div style="font-size: 4rem; margin: 15px 0; animation: heartBeat 1.5s infinite alternate;">📦✨</div>
+      <p style="font-size: 1.2rem; font-weight: bold; margin-bottom: 12px; line-height: 1.4;">
+        Ετοιμάζουμε την έντυπη, έγχρωμη έκδοση του ημερολογίου στο Amazon!
+      </p>
+      <p style="font-size: 1rem; color: #555; margin-bottom: 20px; line-height: 1.5;">
+        Σύντομα θα μπορείς να παραγγείλεις το φυσικό ημερολόγιο για να το έχεις στον πάγκο της κουζίνας σου ή να το κάνεις δώρο!
+      </p>
+      <button class="btn btn-accent" style="width: 100%;" onclick="closeAmazonModal()">Τέλεια, ανυπομονώ!</button>
+    </div>
+  </div>
+
+  <script>
+    const ibsData = [
+      {
+        day: 1,
+        category: "🧠 Gut-Brain Axis",
+        title: "Ο Εγκέφαλος & το Έντερο: Το Παράξενο Ζευγάρι",
+        tip: "Το έντερό σου έχει 500 εκατομμύρια νευρώνες. Βασικά είναι ένας δεύτερος εγκέφαλος, απλά ενδιαφέρεται μόνο για φαγητό, δράμα και τουαλέτα!",
+        advice: "Όταν αγχώνεσαι, ο εγκέφαλος στέλνει σήμα 'ΚΙΝΔΥΝΟΣ!' και το έντερο πανικοβάλλεται. Πες τους και τους δύο να πάρουν μια βαθιά ανάσα.",
+        quote: "Ήρεμος εγκέφαλος = Ήσυχο έντερο. Μην τα κάνεις όλα διπλά δράματα!"
+      },
+      {
+        day: 2,
+        category: "🥦 Low-FODMAP",
+        title: "Τα Κρεμμύδια είναι Ύπουλοι Εχθροί",
+        tip: "Το κρεμμύδι κάνει τα μάτια σου να κλαίνε, αλλά κάνει το έντερό σου να ουρλιάζει από τον πόνο. Είναι γεμάτο ύπουλες φρουκτάνες!",
+        advice: "Αντικατάστησε το κρεμμύδι με το πράσινο μέρος από το φρέσκο κρεμμυδάκι ή λάδι εμποτισμένο με σκόρδο. Ίδια γεύση, μηδέν δράμα!",
+        quote: "Δεν χρειάζεται κρεμμύδι για να έχει γεύση και συναίσθημα η ζωή!"
+      },
+      {
+        day: 3,
+        category: "🫖 Ροφήματα",
+        title: "Το Φλιτζάνι της Ειρήνης",
+        tip: "Το χαμομήλι και η μέντα είναι σαν ένα πολυτελές σπα 5 αστέρων για τους μύες του πεπτικού σου.",
+        advice: "Φτιάξε ένα ζεστό αφέψημα μέντας μετά το γεύμα. Άσε τον ατμό να σε χαλαρώσει πριν πιεις την πρώτη, θαυματουργή γουλιά.",
+        quote: "Ένα ζεστό τσάι την ημέρα, το πρήξιμο κάνει πέρα!"
+      },
+      {
+        day: 4,
+        category: "🧘‍♂️ Διαχείριση Στρες",
+        title: "Αναπνοή 4-7-8 (Κορόιδεψε το νευρικό σου σύστημα)",
+        tip: "Όταν εισπνέεις αργά, λες στο σώμα σου: 'Δεν με κυνηγάει κανένας δεινόσαυρος, όλα είναι τέλεια!'.",
+        advice: "Εισπνοή για 4 δευτερόλεπτα, κράτημα για 7, εκπνοή για 8. Κάνε το 4 φορές πριν ακουμπήσεις το πιρούνι σου.",
+        quote: "Πρώτα ηρεμούμε, μετά μασάμε, μετά χωνεύουμε!"
+      },
+      {
+        day: 5,
+        category: "🎈 Συμπτώματα",
+        title: "Το Μπαλόνι που λέγεται Στομάχι",
+        tip: "Νιώθεις ότι κατάπιες μια ολόκληρη μπάλα μπάσκετ; Το φούσκωμα είναι απλά αέρια που παγιδεύτηκαν και κάνουν πάρτι χωρίς εσένα.",
+        advice: "Κάνε μια μικρή, χαλαρή βόλτα 10 λεπτών μετά το φαγητό. Η κίνηση βοηθάει τα αέρια να... βρουν την έξοδο κινδύνου!",
+        quote: "Περπάτα ελαφρά, άσε τις φούσκες να πάνε περίπατο."
+      },
+      {
+        day: 6,
+        category: "🍳 Συνταγές",
+        title: "Ομλέτα Χωρίς Δράματα",
+        tip: "Τα αυγά είναι φυσικά Low-FODMAP, πλούσια σε πρωτεΐνη και σούπερ ασφαλή για το στομάχι.",
+        advice: "Φτιάξε ομλέτα με 2 αυγά, σπανάκι, ντοματίνια και λίγη φέτα (που έχει ελάχιστη λακτόζη). Γρήγορο, πεντανόστιμο και ήσυχο!",
+        quote: "Απλά, θρεπτικά, χωρίς απρόοπτες εκπλήξεις στη μέση της μέρας."
+      },
+      {
+        day: 7,
+        category: "💬 Lifestyle",
+        title: "Πώς να πεις 'Όχι' χωρίς ενοχές",
+        tip: "Δεν είσαι ιδιότροπος ή παράξενος επειδή προσέχεις τι τρως. Προστατεύεις την υγιεινή και την ηρεμία σου!",
+        advice: "Όταν σε πιέζουν να φας κάτι που σε πειράζει, πες με χαμόγελο: 'Ευχαριστώ, αλλά το έντερό μου έχει δικούς του κανόνες σήμερα!'.",
+        quote: "Βάζουμε όρια στο πιάτο μας για να έχουμε ειρήνη στο σώμα μας."
+      },
+      {
+        day: 8,
+        category: "☕ Καφεΐνη",
+        title: "Ο Καφές & το 'Ξυπνητήρι' του Εντέρου",
+        tip: "Ο καφές διεγείρει έντονα τις εντερικές συσπάσεις. Για άλλους είναι σύμμαχος, για άλλους... η αρχή του χάους!",
+        advice: "Αν ο καφές σε στέλνει τρέχοντας, δοκίμασε espresso αντί για φίλτρου, ή πέρασε σε πράσινο τσάι Matcha που έχει πιο ομαλή δράση.",
+        quote: "Πιες τον καφέ σου με αγάπη, μέτρο και πάντα ένα μεγάλο ποτήρι νερό δίπλα."
+      },
+      {
+        day: 9,
+        category: "😴 Ύπνος",
+        title: "Ο Ύπνος της Ωραίας Κοιμωμένης",
+        tip: "Η έλλειψη ύπνου εκτοξεύει την κορτιζόλη (την ορμόνη του στρες) και κάνει το έντερό σου εξαιρετικά ευαίσθητο.",
+        advice: "Κλείσε το κινητό και τις οθόνες 30 λεπτά πριν κοιμηθείς. Δώσε στο σώμα σου την ευκαιρία να κάνει restart.",
+        quote: "Κοιμήσου καλά απόψε για να ξυπνήσεις εσύ και το στομάχι σου ανάλαφρα!"
+      },
+      {
+        day: 10,
+        category: "🥑 Λίπη",
+        title: "Τα Καλά & τα 'Βαριά' Λίπη",
+        tip: "Τα τηγανητά και τα κακά λίπη καθυστερούν την πέψη και δημιουργούν βάρος. Το ελαιόλαδο όμως είναι χρυσάφι!",
+        advice: "Απόφυγε τα έτοιμα τσιπς. Προτίμησε ωμό ελαιόλαδο στο φαγητό σου και ελάχιστο αβοκάντο (που είναι Low-FODMAP σε μικρή ποσότητα).",
+        quote: "Ποιοτικά λίπη για ομαλή κίνηση και μηδέν φραξίματα!"
+      },
+      {
+        day: 11,
+        category: "🍏 Φρούτα",
+        title: "Το Μήλο: Το 'Απαγορευμένο' Φρούτο",
+        tip: "Το μήλο είναι υγιεινό, αλλά για το IBS είναι βόμβα φρουκτόζης και σορβιτόλης. Ειρωνικό, έτσι;",
+        advice: "Αντικατάστησε το μήλο με μπανάνα (όχι πολύ ώριμη), φράουλες ή ακτινίδιο, που αγαπούν το έντερό σου.",
+        quote: "Κάθε φρούτο στην ώρα του, αλλά μερικά καλύτερα να τα βλέπουμε από μακριά!"
+      },
+      {
+        day: 12,
+        category: "💦 Ενυδάτωση",
+        title: "Το Νερό είναι ο Καλύτερος Φίλος σου",
+        tip: "Οι φυτικές ίνες χωρίς νερό είναι σαν τσιμέντο στο έντερο. Χρειάζονται υγρασία για να κινηθούν!",
+        advice: "Έχε πάντα ένα χρωματιστό, όμορφο μπουκάλι νερό δίπλα σου. Πίνε μικρές γουλιές καθ' όλη τη διάρκεια της ημέρας.",
+        quote: "Ξεκίνα τη μέρα σου με ένα ζεστό ποτήρι νερό και δες τη διαφορά!"
+      },
+      {
+        day: 13,
+        category: "🧘‍♂️ Διαχείριση Στρες",
+        title: "Ησυχία στο Κεφάλι, Ησυχία στην Κοιλιά",
+        tip: "5 λεπτά σιωπής χωρίς ειδοποιήσεις στο κινητό μπορούν να μειώσουν τους σπασμούς του εντέρου κατά 50%.",
+        advice: "Κάθισε αναπαυτικά, κλείσε τα μάτια και απλώς άκουσε τους ήχους του δωματίου χωρίς να κάνεις τίποτα άλλο.",
+        quote: "Το μυαλό ηρεμεί, τα νεύρα της κοιλιάς κάνουν διάλειμμα."
+      },
+      {
+        day: 14,
+        category: "🥦 Low-FODMAP",
+        title: "Το Σκόρδο: Ο Δράκουλας του Εντέρου",
+        tip: "Το σκόρδο έχει απίστευτα υψηλή περιεκτικότητα σε φρουκτάνες. Ακόμα και μια ελάχιστη σκελίδα μπορεί να προκαλέσει τυμπανισμό.",
+        advice: "Χρησιμοποίησε chives (σχοινόπρασο) ή asafoetida (χινγκ) στη μαγειρική για να πάρεις παρόμοια γεύση χωρίς τις παρενέργειες.",
+        quote: "Διώξε τον δράκο του φουσκώματος, κράτα τη γεύση!"
+      },
+      {
+        day: 15,
+        category: "🎈 Συμπτώματα",
+        title: "Η Στάση της 'Τίγρης' (Yoga για Αέρια)",
+        tip: "Μερικές απαλές διατάσεις γιόγκα μπορούν να μετακινήσουν τα παγιδευμένα αέρια πιο γρήγορα από οποιοδήποτε φάρμακο.",
+        advice: "Δοκίμασε τη 'στάση του παιδιού' (Child's Pose) ή τη 'στάση απελευθέρωσης ανέμου' (Wind Relieving Pose) για 3 λεπτά στο χαλί.",
+        quote: "Λίγο τέντωμα κάνει θαύματα, μην υποφέρεις άδικα!"
+      },
+      {
+        day: 16,
+        category: "🍳 Συνταγές",
+        title: "Κοτόπουλο με Κουρκουμά & Ρύζι",
+        tip: "Ο κουρκουμάς είναι ισχυρό φυσικό αντιφλεγμονώδες και το ρύζι είναι το πιο εύπεπτο συνοδευτικό στον κόσμο.",
+        advice: "Ψήσε στήθος κοτόπουλο με λίγο ελαιόλαδο, κουρκουμά και αλάτι, και σέρβιρε με καλά βρασμένο λευκό ρύζι.",
+        quote: "Το απόλυτο 'Safe Meal' όταν το έντερο έχει επαναστατήσει."
+      },
+      {
+        day: 17,
+        category: "💬 Lifestyle",
+        title: "Ο Ντετέκτιβ του Μενού",
+        tip: "Όταν τρως έξω, τα κρυμμένα συστατικά (ζωμοί, σάλτσες, σκόρδο) είναι οι συνήθεις ύποπτοι για τις επόμενες δύσκολες ώρες.",
+        advice: "Μη διστάσεις να ρωτήσεις τον σερβιτόρο πώς είναι μαγειρεμένο το πιάτο. Ζήτα ψητό κρέας ή ψάρι χωρίς μαρινάδες.",
+        quote: "Ρωτάμε ευγενικά, τρώμε με ασφάλεια, διασκεδάζουμε χωρίς άγχος!"
+      },
+      {
+        day: 18,
+        category: "💦 Φυτικές Ίνες",
+        title: "Διαλυτές εναντίον Αδιάλυτων",
+        tip: "Οι διαλυτές ίνες (βρώμη, καρότα) γίνονται τζελ και ηρεμούν το έντερο. Οι αδιάλυτες (φλούδες, πίτουρο) είναι σαν σκληρή σκούπα!",
+        advice: "Αν έχεις έξαρση, προτίμησε διαλυτές ίνες και ξεφλούδισε καλά τα φρούτα και τα λαχανικά σου.",
+        quote: "Επιλέγουμε απαλές ίνες για απαλή λειτουργία."
+      },
+      {
+        day: 19,
+        category: "😴 Ύπνος",
+        title: "Όχι Βαρύ Φαγητό Πριν το Μαξιλάρι",
+        tip: "Το έντερο χρειάζεται να ξεκουραστεί τη νύχτα, όχι να κάνει υπερωρίες χωνεύοντας μια βαριά πίτσα.",
+        advice: "Προσπάθησε να ολοκληρώσεις το τελευταίο σου γεύμα τουλάχιστον 3 ώρες πριν ξαπλώσεις για ύπνο.",
+        quote: "Κοιλιά που ξεκουράζεται τη νύχτα, λειτουργεί σαν ρολόι τη μέρα."
+      },
+      {
+        day: 20,
+        category: "🧠 Gut-Brain Axis",
+        title: "Ο Θυμός που Κάθεται στο Στομάχι",
+        tip: "Τα έντονα συναισθήματα θυμού ή απογοήτευσης σφίγγουν ακαριαία τους μύες του πεπτικού σώματος.",
+        advice: "Αν νιώσεις εκνευρισμό, κάνε ένα σύντομο διάλειμμα. Μην φας τίποτα μέχρι να νιώσεις τους παλμούς σου να πέφτουν.",
+        quote: "Δεν καταπίνουμε τον θυμό μας, ούτε τρώμε με νεύρα!"
+      },
+      {
+        day: 21,
+        category: "🫖 Ροφήματα",
+        title: "Τζίντζερ: Η Φωτιά που Σβήνει τη Ναυτία",
+        tip: "Η πιπερόριζα (τζίντζερ) επιταχύνει το άδειασμα του στομάχου και μειώνει δραστικά το αίσθημα αναγούλας.",
+        advice: "Βράσε 3 λεπτά μερικές φέτες φρέσκου τζίντζερ σε νερό, πρόσθεσε ελάχιστο σιρόπι σφενδάμου και πιες το αργά.",
+        quote: "Λίγη σπιρτάδα στο φλιτζάνι, μεγάλη ανακούφιση στην κοιλιά."
+      },
+      {
+        day: 22,
+        category: "🥦 Low-FODMAP",
+        title: "Η Παγίδα του Ψωμιού",
+        tip: "Πολλοί νομίζουν ότι φταίει η γλουτένη, αλλά συχνά φταίνε οι φρουκτάνες του σιταριού που ζυμώνονται στο έντερο.",
+        advice: "Δοκίμασε αληθινό ψωμί με προζύμι (sourdough) μακράς ωρίμανσης. Οι μικροοργανισμοί έχουν ήδη 'φάει' τις ενοχλητικές ίνες για σένα!",
+        quote: "Παραδοσιακό προζύμι: Ο φίλος του ευαίσθητου στομάχου."
+      },
+      {
+        day: 23,
+        category: "🧘‍♂️ Διαχείριση Στρες",
+        title: "Ζεστό Μπάνιο (Χαλάρωση από Έξω προς τα Μέσα)",
+        tip: "Η θερμότητα χαλαρώνει άμεσα τους εξωτερικούς κοιλιακούς μύες, στέλνοντας σήμα χαλάρωσης και στα εσωτερικά όργανα.",
+        advice: "Κάνε ένα ζεστό ντους ή μπάνιο για 15 λεπτά εστιάζοντας το νερό στην περιοχή της κοιλιάς.",
+        quote: "Η ζεστασιά διώχνει τους σπασμούς και φέρνει γαλήνη."
+      },
+      {
+        day: 24,
+        category: "🍳 Συνταγές",
+        title: "Pancakes Βρώμης & Μπανάνας",
+        tip: "Η βρώμη προσφέρει εξαιρετικές διαλυτές ίνες και η μπανάνα δίνει κάλιο και ενέργεια χωρίς να ερεθίζει.",
+        advice: "Χτύπα στο μπλέντερ 1/2 φλιτζάνι βρώμη, 1 ώριμη μπανάνα, 1 αυγό και λίγη κανέλα. Ψήσε σε αντικολλητικό τηγάνι.",
+        quote: "Το πρωινό των πρωταθλητών που αγαπάει την πέψη σου!"
+      },
+      {
+        day: 25,
+        category: "🎈 Συμπτώματα",
+        title: "Το Αιώνιο Εκκρεμές",
+        tip: "Το IBS μπορεί να εναλλάσσεται μεταξύ δυσκοιλιότητας και διάρροιας. Είναι ο τρόπος του εντέρου να βρει ισορροπία.",
+        advice: "Μην πανικοβάλλεσαι με τις αλλαγές. Κράτα σταθερή τη ρουτίνα σου, την ενυδάτωση και την ήπια κίνηση.",
+        quote: "Κάθε μέρα είναι διαφορετική. Δείξε υπομονή και αγάπη στο σώμα σου."
+      },
+      {
+        day: 26,
+        category: "💬 Lifestyle",
+        title: "Το Survival Kit του Γραφείου",
+        tip: "Το να μένεις νηστικός στη δουλειά ή να τρως ό,τι βρεις μπροστά σου είναι εγγυημένη συνταγή για κρίση IBS.",
+        advice: "Έχε πάντα στο συρτάρι σου μερικά 'ασφαλή' σνακ: ρυζογκοφρέτες, λίγα καρύδια ή μια μπανάνα.",
+        quote: "Προετοιμασία σημαίνει σιγουριά και έλεγχος των συμπτωμάτων."
+      },
+      {
+        day: 27,
+        category: "🥦 Low-FODMAP",
+        title: "Τα Καρότα: Οι Αφανείς Ήρωες",
+        tip: "Τα καρότα δεν περιέχουν σχεδόν καθόλου FODMAPs. Μπορείς να τα φας άφοβα σε οποιαδήποτε ποσότητα!",
+        advice: "Πρόσθεσε βραστά ή ψητά καρότα στα γεύματά σου. Δίνουν χρώμα, βιταμίνες και βελούδινη υφή στα πιάτα.",
+        quote: "Όταν αμφιβάλλεις για το τι να φας, βάλε καρότο στο πιάτο σου!"
+      },
+      {
+        day: 28,
+        category: "🧠 Gut-Brain Axis",
+        title: "Το Ένστικτό σου έχει Πάντα Δίκιο",
+        tip: "Αυτό που ονομάζουμε 'gut feeling' (ένστικτο) είναι η άμεση επικοινωνία των νευρώνων της κοιλιάς με το συναίσθημα.",
+        advice: "Αν νιώθεις ότι μια κατάσταση ή μια απόφαση σου 'σφίγγει το στομάχι', άκουσε αυτό το σήμα. Το σώμα σου ξέρει.",
+        quote: "Εμπιστεύσου το έντερό σου, είναι ο πιο ειλικρινής σου σύμβουλος."
+      },
+      {
+        day: 29,
+        category: "🫖 Ροφήματα",
+        title: "Μάραθος: Ο Φυσικός Εχθρός των Σπασμών",
+        tip: "Οι σπόροι μάραθου περιέχουν αιθέρια έλαια που χαλαρώνουν τους λείους μύες του πεπτικού σώματος, μειώνοντας τα αέρια.",
+        advice: "Μάσησε μερικούς σπόρους μάραθου μετά το φαγητό ή φτιάξε ένα ζεστό αφέψημα με μισό κουταλάκι σπόρους.",
+        quote: "Μάραθος για ανάλαφρη κοιλιά και φρέσκια αναπνοή!"
+      },
+      {
+        day: 30,
+        category: "🎉 Milestone",
+        title: "30 Μέρες Επιτυχίας!",
+        tip: "Συγχαρητήρια! Συμπλήρωσες έναν ολόκληρο μήνα καθημερινής φροντίδας, παρατήρησης και χιούμορ.",
+        advice: "Κοίταξε πίσω στο ημερολόγιο συμπτωμάτων και mood. Θα δεις ότι η γνώση που απέκτησες είναι το ισχυρότερο όπλο σου.",
+        quote: "Κάνουμε μικρά βήματα κάθε μέρα για μια ολόκληρη ζωή γεμάτη υγεία και χαμόγελο!"
+      }
+    ];
+
+    // Procedural generation engines to deterministically generate Days 31 to 365
+    const engineCategories = [
+      "🧠 Gut-Brain Axis", "🥦 Low-FODMAP", "🫖 Ροφήματα", "🧘‍♂️ Διαχείριση Στρες", 
+      "🎈 Συμπτώματα", "🍳 Συνταγές", "💬 Lifestyle", "😴 Ύπνος", "🥑 Λίπη", "💦 Ενυδάτωση"
+    ];
+
+    const engineTitles = [
+      "Η Εκδίκηση του Μπρόκολου", "Η Σιωπή των Αμυγδάλων", "Το Σύνδρομο της Κυριακάτικης Πίτσας",
+      "Όταν το Έντερο Κάνει Vlog", "Ο Πόλεμος των Φυτικών Ινών", "Διαλογισμός στην Τουαλέτα",
+      "Το Πείραμα του Χωρίς Γλουτένη", "Η Ώρα της Αλήθειας με το Γιαούρτι", "Πώς να Επιβιώσεις σε Μπουφέ",
+      "Η Φιλοσοφία του Αργού Μασήματος", "Το Τσάι που Ψιθύριζε στο Στομάχι", "Το Μυστικό του Προζυμιού",
+      "Η Παγίδα της Μπάρας Δημητριακών", "Ο Μύθος της Δίαιτας Express", "Το Έντερο και ο Υπολογιστής",
+      "Η Μεγάλη Απόδραση των Αερίων", "Καρπούζι: Ο Γλυκός Προδότης", "Οδηγός Επιβίωσης σε Ταξίδι",
+      "Η Ψυχολογία του Φουσκώματος", "Το Τηγάνι του Τρόμου"
+    ];
+
+    const engineTips = [
+      "Το έντερό σου μισεί τις βιαστικές αποφάσεις. Κάθε μπουκιά θέλει τουλάχιστον 20 μασήματα πριν την κατάποση.",
+      "Οι φυτικές ίνες είναι σαν τους φίλους: οι διαλυτές σε βοηθούν στα δύσκολα, οι αδιάλυτες απλά σε αναστατώνουν αν το παρακάνεις.",
+      "Το άγχος για το τι θα φας μπορεί να σε πειράξει περισσότερο από το ίδιο το φαγητό. Φάε με αγάπη, όχι με φόβο.",
+      "Το παγωμένο νερό σοκάρει το στομάχι σου. Προτίμησε νερό σε θερμοκρασία δωματίου για ομαλή πέψη.",
+      "Η λακτόζη είναι σάκχαρο. Πολλά σκληρά κίτρινα τυριά δεν έχουν σχεδόν καθόλου λακτόζη. Μην τα φοβάσαι όλα!",
+      "Το περπάτημα διεγείρει τις φυσικές περισταλτικές κινήσεις του εντέρου. Είναι το καλύτερο 'φάρμακο' μετά το μεσημεριανό.",
+      "Τα ανθρακούχα ποτά στέλνουν αέρα απευθείας στο στομάχι σου. Φούσκωμα εγγυημένο σε 3 λεπτά!",
+      "Ο εγκέφαλος χρειάζεται 20 λεπτά για να καταλάβει ότι χόρτασες. Φάε αργά για να μην υπερφορτώνεις το πεπτικό σου.",
+      "Η μέντα χαλαρώνει τους μύες, αλλά αν έχεις παλινδρόμηση, μπορεί να την επιδεινώσει. Άκου πάντα το σώμα σου.",
+      "Τα τεχνητά γλυκαντικά (σορβιτόλη, μαννιτόλη) είναι βόμβες για το IBS. Διάβαζε πάντα τις ετικέτες στις τσίκλες!"
+    ];
+
+    const engineAdvices = [
+      "Αντικατάστησε το γάλα σου με γάλα αμυγδάλου ή βρώμης χωρίς ζάχαρη για σήμερα και παρατήρησε τη διαφορά.",
+      "Κάνε 5 λεπτά stretching αμέσως μόλις ξυπνήσεις για να 'ξυπνήσεις' απαλά και το πεπτικό σου σύστημα.",
+      "Πιες ένα μεγάλο ποτήρι χλιαρό νερό 15 λεπτά πριν από το μεσημεριανό σου γεύμα.",
+      "Σήμερα, απόφυγε εντελώς τα ωμά λαχανικά το βράδυ. Προτίμησε τα καλά μαγειρεμένα ή στον ατμό.",
+      "Γράψε σε ένα χαρτί 3 πράγματα που σε αγχώνουν και μετά σκίσε το. Ξαλάφρωσε το μυαλό σου για να ηρεμήσει η κοιλιά σου.",
+      "Δοκίμασε να φας το μεσημεριανό σου χωρίς να κοιτάζεις το κινητό ή την τηλεόραση. Απόλαυσε κάθε μπουκιά.",
+      "Πρόσθεσε λίγο τζίντζερ ή κουρκουμά στο φαγητό σου σήμερα για φυσική αντιφλεγμονώδη προστασία.",
+      "Κάνε ένα απαλό, κυκλικό μασάζ στην κοιλιά σου (με τη φορά των δεικτών του ρολογιού) για 5 λεπτά.",
+      "Απόφυγε τα τσιμπολογήματα ανάμεσα στα γεύματα για να δώσεις χρόνο στο έντερο να καθαρίσει (MMC cycle).",
+      "Πιες ένα ζεστό φλιτζάνι μάραθο πριν ξαπλώσεις για να προλάβεις το πρωινό φούσκωμα."
+    ];
+
+    const engineQuotes = [
+      "Όλα είναι στο μυαλό, εκτός από τα αέρια. Αυτά είναι ξεκάθαρα στην κοιλιά!",
+      "Μην αφήνεις ένα κρεμμύδι να ορίσει τη μοίρα σου και τη μέρα σου.",
+      "Το έντερο είναι ο μόνος εγκέφαλος που δεν χρειάζεται καφέ για να πάρει μπρος, αλλά σίγουρα διαμαρτύρεται με αυτόν.",
+      "Αγάπα το έντερό σου κι ας είναι λίγο drama queen μερικές φορές.",
+      "Η ζωή είναι πολύ μικρή για να αγχώνεσαι για ένα φούσκωμα. Χαμογέλα και προχώρα!",
+      "Κοιλιά χαλαρή, καρδιά χαρούμενη, ζωή ονειρεμένη!",
+      "Ηρεμούμε, αναπνέουμε, χωνεύουμε. Αυτό είναι το μυστικό της ευτυχίας.",
+      "Δεν είμαστε παράξενοι με το φαγητό, είμαστε απλώς επιλεκτικοί με την ησυχία μας!",
+      "Το καλύτερο τσάι είναι αυτό που πίνεται με παρέα την ηρεμία σου.",
+      "Κάθε μέρα είναι μια νέα ευκαιρία για να κάνεις ειρήνη με το στομάχι σου."
+    ];
+
+    function getDeterministic(array, seed) {
+      const index = Math.abs(Math.sin(seed) * 10000);
+      return array[Math.floor(index % array.length)];
+    }
+
+    function getDayData(dayNumber) {
+      if (dayNumber <= ibsData.length) {
+        return ibsData[dayNumber - 1];
+      }
+      
+      const seed = dayNumber;
+      const category = getDeterministic(engineCategories, seed);
+      const title = getDeterministic(engineTitles, seed) + ` (${dayNumber})`;
+      const tip = getDeterministic(engineTips, seed + 1);
+      const advice = getDeterministic(engineAdvices, seed + 2);
+      const quote = getDeterministic(engineQuotes, seed + 3);
+
+      return {
+        day: dayNumber,
+        category: category,
+        title: title,
+        tip: tip,
+        advice: advice,
+        quote: quote
+      };
+    }
+
+    let currentDayIndex = 0;
+    let completedDays = JSON.parse(localStorage.getItem('ibs_completed_days')) || [];
+    let favorites = JSON.parse(localStorage.getItem('ibs_favorites')) || [];
+    let moodHistory = JSON.parse(localStorage.getItem('ibs_mood_history')) || {};
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(640, audioCtx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.1);
+        } else if (type === 'mood') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(650, audioCtx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.2);
+        } else if (type === 'success') {
+          const notes = [261.63, 329.63, 392.00, 523.25];
+          notes.forEach((freq, idx) => {
+            const toneOsc = audioCtx.createOscillator();
+            const toneGain = audioCtx.createGain();
+            toneOsc.type = 'triangle';
+            toneOsc.connect(toneGain);
+            toneGain.connect(audioCtx.destination);
+            toneOsc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.1);
+            toneGain.gain.setValueAtTime(0.1, audioCtx.currentTime + idx * 0.1);
+            toneGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.1 + 0.2);
+            toneOsc.start(audioCtx.currentTime + idx * 0.1);
+            toneOsc.stop(audioCtx.currentTime + idx * 0.1 + 0.2);
+          });
+        }
+      } catch (e) {
+        console.log("Audio contexts limits or block prevented sound.");
+      }
+    }
+
+    const emojis = ['🧠', '🫖', '🐛', '✨', '🎈', '🍌', '🍓', '🍊', '🍑', '🍵'];
+    const floatingBg = document.getElementById('floatingBg');
+
+    function createFloatingElements() {
+      floatingBg.innerHTML = '';
+      const elementCount = 16;
+      for (let i = 0; i < elementCount; i++) {
+        const item = document.createElement('div');
+        item.classList.add('float-item');
+        item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        item.style.left = `${Math.random() * 95}vw`;
+        item.style.animationDelay = `${Math.random() * 12}s`;
+        item.style.animationDuration = `${9 + Math.random() * 8}s`;
+        item.style.fontSize = `${2 + Math.random() * 1.8}rem`;
+        floatingBg.appendChild(item);
+      }
+    }
+
+    function getDayOfYear() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const diff = now - start;
+      const oneDay = 1000 * 60 * 60 * 24;
+      return Math.floor(diff / oneDay);
+    }
+
+    function renderDay(index) {
+      if (index < 0) index = 0;
+      if (index >= 365) index = 364;
+      
+      currentDayIndex = index;
+      const data = getDayData(index + 1);
+
+      playSound('click');
+
+      const mainCard = document.getElementById('mainCard');
+      mainCard.style.transform = 'scale(0.95) rotate(-3deg)';
+      setTimeout(() => {
+        mainCard.style.transform = 'none';
+      }, 180);
+
+      document.getElementById('dayBadge').innerText = `Ημέρα ${data.day}`;
+      document.getElementById('categoryBadge').innerText = data.category;
+      document.getElementById('dayTitle').innerText = data.title;
+      document.getElementById('dayTip').innerText = data.tip;
+      document.getElementById('dayAdvice').innerText = data.advice;
+      document.getElementById('dayQuote').innerText = `"${data.quote}"`;
+
+      document.getElementById('prevBtn').disabled = (index === 0);
+      document.getElementById('nextBtn').disabled = (index === 364);
+
+      const favBtn = document.getElementById('favBtn');
+      if (favorites.includes(data.day)) {
+        favBtn.classList.add('active');
+      } else {
+        favBtn.classList.remove('active');
+      }
+
+      if (!completedDays.includes(data.day)) {
+        completedDays.push(data.day);
+        localStorage.setItem('ibs_completed_days', JSON.stringify(completedDays));
+        if (completedDays.length === 365) {
+          playSound('success');
+        }
+      }
+
+      updateProgress();
+      resetMoodButtons();
+
+      const savedMood = moodHistory[data.day];
+      if (savedMood) {
+        const buttons = document.querySelectorAll('.mood-btn');
+        if (buttons[savedMood - 1]) {
+          buttons[savedMood - 1].classList.add('selected');
+        }
+      }
+    }
+
+    function updateProgress() {
+      const total = 365;
+      const readCount = completedDays.filter(d => d <= total).length;
+      const percentage = (readCount / total) * 100;
+      document.getElementById('progressBar').style.width = `${percentage}%`;
+      document.getElementById('progressText').innerText = `${readCount}/${total}`;
+    }
+
+    function toggleFavorite() {
+      const currentDay = currentDayIndex + 1;
+      const favBtn = document.getElementById('favBtn');
+      if (favorites.includes(currentDay)) {
+        favorites = favorites.filter(d => d !== currentDay);
+        favBtn.classList.remove('active');
+      } else {
+        favorites.push(currentDay);
+        favBtn.classList.add('active');
+      }
+      localStorage.setItem('ibs_favorites', JSON.stringify(favorites));
+      playSound('click');
+    }
+
+    function setMood(score) {
+      const currentDay = currentDayIndex + 1;
+      moodHistory[currentDay] = score;
+      localStorage.setItem('ibs_mood_history', JSON.stringify(moodHistory));
+
+      resetMoodButtons();
+      const buttons = document.querySelectorAll('.mood-btn');
+      buttons[score - 1].classList.add('selected');
+
+      playSound('mood');
+      
+      const mainCard = document.getElementById('mainCard');
+      mainCard.style.transform = 'translateY(-6px) rotate(1deg)';
+      setTimeout(() => {
+        mainCard.style.transform = 'none';
+      }, 300);
+    }
+
+    function resetMoodButtons() {
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.classList.remove('selected');
+      });
+    }
+
+    function handleAmazonClick(event) {
+      const link = document.getElementById('amazonLink');
+      const href = link.getAttribute('href');
+      if (href === '#' || href === '') {
+        event.preventDefault();
+        playSound('click');
+        document.getElementById('amazonModal').style.display = 'flex';
+      } else {
+        playSound('success');
+      }
+    }
+
+    function closeAmazonModal() {
+      playSound('click');
+      document.getElementById('amazonModal').style.display = 'none';
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (currentDayIndex > 0) renderDay(currentDayIndex - 1);
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (currentDayIndex < 364) renderDay(currentDayIndex + 1);
+    });
+
+    document.getElementById('todayBtn').addEventListener('click', () => {
+      const dayOfYear = getDayOfYear();
+      const index = (dayOfYear - 1) % 365;
+      renderDay(index);
+    });
+
+    window.onload = () => {
+      createFloatingElements();
+      const dayOfYear = getDayOfYear();
+      const index = (dayOfYear - 1) % 365;
+      renderDay(index);
+    };
+
+    window.onresize = createFloatingElements;
+  </script>
+</body>
+</html>
